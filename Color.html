@@ -150,4 +150,50 @@ $('undo').onclick=()=>{for(let [e,c] of history.pop()||[])paint(e,c)}
 $('clearAll').onclick=()=>{history.push(shapes.map(e=>[e,e.getAttribute('fill')||'white']));shapes.forEach(e=>paint(e,'white'))}
 $('save').onclick=()=>{let img=new Image(),c=document.createElement('canvas');c.width=1400;c.height=940;img.onload=()=>{c.getContext('2d').drawImage(img,0,0,1400,940);let a=document.createElement('a');a.href=c.toDataURL();a.download='Math-8.png';a.click()};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString($('paint')))}
 
-  })()</script></html>
+  })()</script><!--catalog-start--><script type="application/json" id="studio-record">{"slug": "undo-undo", "title": "Undo, Undo!", "topic": "Inverse operations", "category": "Counting", "summary": "Help Molly and Wally reverse a hop on the number line. Use subtraction to undo addition.", "song": "https://youtu.be/VJ7DMC_ovC0", "assets": "undo-undo/", "pdf": ["Math-Letter.pdf", "Math-A4.pdf"], "cast": ["Wally", "Molly"], "lesson": {"ages": [5, 8], "level": "Practice", "seasons": [], "skill": "Subtraction", "goal": ["Help Molly and Wally reverse a hop on the number line. Use subtraction to undo addition.", "Ayuda a Molly y Wally a volver al inicio. Resta para deshacer una suma."], "es": "Ayuda a Molly y Wally a volver al inicio. Resta para deshacer una suma.", "hands": ["Put nine numbered cards in order. Start a toy on five. Slide ahead three cards and ask how to undo the trip. Try a new route starting on nine.", "Numera nueve tarjetas. Empieza en cinco, avanza tres y retrocede tres."]}, "tags": ["math", "Back to the start", "Inverse operations", "Subtraction", "matemáticas", "help", "molly", "and", "wally", "reverse", "a", "hop", "on", "the", "number", "line.", "use", "subtraction", "to", "undo", "addition.", "ayuda", "a", "molly", "y", "wally", "a", "volver", "al", "inicio.", "resta", "para", "deshacer", "una", "suma."], "order": 19}</script><div id="also-try" aria-label="Related activities" role="region" style="max-width:900px;margin:24px auto;padding:16px;background:#edf6ff;color:#172957;border-radius:20px;font:700 18px system-ui;text-align:left">
+You might also like
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"></div></div>
+<style>@media print{#also-try{display:none}}</style>
+<script>
+(async()=>{
+ const slug="undo-undo"
+ const hash=location.hash.startsWith('#from=')?location.hash:''
+ if(hash){
+  const back=new URLSearchParams(hash.slice(1)).get('from')||''
+  for(const a of document.links){
+   const path=a.getAttribute('href')
+   if(path==='https://skyetoonsstudio.github.io/'){a.hash=back;a.textContent='← Back to results'}
+   if(['index.html','Color.html'].includes(path))a.hash=hash
+  }
+ }
+ let data
+ if(location.protocol!=='file:')try{
+  const r=await fetch('../catalog.json',{cache:'no-cache'})
+  if(r.ok){const d=await r.json();if(d.version===1&&Array.isArray(d.activities))data=d}
+ }catch{}
+ if(!data){
+  const file=document.createElement('script')
+  data=await new Promise(resolve=>{
+   file.onload=()=>resolve(window.offlineLibrary)
+   file.onerror=()=>resolve(null)
+   file.src='../offline.js'
+   document.head.append(file)
+  })
+ }
+ if(!data){document.getElementById('also-try').hidden=true;return}
+ const list=data.activities,here=list.find(x=>x.slug===slug)
+ const score=x=>4*(x.category===here.category)+2*x.cast.filter(n=>here.cast.includes(n)).length+x.tags.filter(n=>here.tags.includes(n)).length
+ const box=document.querySelector('#also-try div')
+ if(!here||list.length<2){box.parentElement.hidden=true;return}
+ for(const x of list.filter(x=>x.slug!==slug&&/^[a-z0-9-]+$/.test(x.slug)).sort((a,b)=>score(b)-score(a)||b.order-a.order).slice(0,3)){
+  const a=document.createElement('a')
+  a.href='../'+x.slug+'/index.html'+hash
+  a.style='display:flex;flex:1 1 210px;align-items:center;gap:10px;background:white;border-radius:14px;padding:10px;color:#172957;font:700 16px system-ui;text-decoration:none'
+  const pic=document.createElement('span')
+  pic.style='display:block;flex:none;width:76px;height:44px;overflow:hidden;border-radius:8px'
+  const img=new Image();img.loading='lazy';img.alt='';img.src='../'+x.assets+'Pin.png';img.style='display:block;width:100%;height:auto;margin:0;transform:translateY('+(x.slug==='mix-it-up'?-13.5:-10.55)+'%)'
+  pic.append(img);a.append(pic,x.title);box.append(a)
+ }
+})()
+</script>
+<!--catalog-end--></html>
